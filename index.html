@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#6046e8"/>
+            <path d="M10 15L25 10V15 M12 15H30V30H12Q9 30 9 27V16Q9 14 12 14"
+                  stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="22" y="19" width="10" height="7" rx="2" fill="white"/>
+            <circle cx="25" cy="22.5" r="1.2" fill="#6046e8"/>
+        </svg>
+        <h1>Expense Tracker</h1>
+        <small id="saveStatus" role="status">Saved locally</small>
+    </header>
+
+    <main>
+        <!-- Yahan saare expenses ka total dikhta hai -->
+        <section class="summary">
+            <div>
+                <h2>Total spent</h2>
+                <p id="totalAmount" aria-live="polite">₹0.00</p>
+            </div>
+
+            <!-- Yeh cards sirf design ke liye hain -->
+            <svg class="cards" viewBox="0 0 340 160" fill="none" aria-hidden="true">
+                <circle cx="190" cy="104" r="143" fill="#ffffff" opacity=".07"/>
+                <circle cx="190" cy="104" r="102" fill="#ffffff" opacity=".08"/>
+                <g transform="rotate(13 211 80)">
+                    <rect x="137" y="23" width="155" height="99" rx="13" fill="#d5ceff"/>
+                    <rect x="137" y="43" width="155" height="19" fill="#9180ef"/>
+                    <path d="M225 79H274" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <g transform="rotate(-12 150 98)">
+                    <rect x="64" y="47" width="172" height="108" rx="14" fill="#27205e"/>
+                    <rect x="82" y="67" width="27" height="20" rx="4" fill="#ffca5b"/>
+                    <path d="M83 77H108 M96 67V87" stroke="#db9327" stroke-width="2"/>
+                    <path d="M84 111H106 M120 111H142 M156 111H178 M192 111H214"
+                          stroke="#bcb4ff" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="195" cy="77" r="11" fill="#9c85ff"/>
+                    <circle cx="208" cy="77" r="11" fill="#eeeaff" opacity=".85"/>
+                </g>
+                <circle cx="267" cy="122" r="24" fill="#ffca56" stroke="#ffdf8c" stroke-width="5"/>
+                <text x="257" y="133" font-size="31" font-weight="bold" fill="#a35707">₹</text>
+                <path d="M46 31V49 M37 40H55 M314 79V91 M308 85H320"
+                      stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </section>
+
+        <div class="columns">
+            <!-- Is form se naya expense add hota hai -->
+            <section class="panel">
+                <h2>New expense</h2>
+                <form id="expenseForm">
+                    <label for="expenseName">Expense name</label>
+                    <input id="expenseName" type="text" placeholder="e.g. Lunch" required>
+
+                    <label for="amount">Amount (₹)</label>
+                    <input id="amount" type="number" min="0.01" step="0.01"
+                           inputmode="decimal" placeholder="0.00" required>
+
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Shopping</option>
+                        <option>Bills</option>
+                        <option>Education</option>
+                        <option>Entertainment</option>
+                        <option>Health</option>
+                        <option>Other</option>
+                    </select>
+
+                    <button type="submit"><span aria-hidden="true">+</span> Add expense</button>
+                </form>
+            </section>
+
+            <!-- Saare expenses yahan dikhte hain -->
+            <section class="panel">
+                <h2>Expenses <span id="expenseCount">0</span></h2>
+                <div id="emptyMessage">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                        <circle cx="40" cy="40" r="40" fill="#f1eeff"/>
+                        <g stroke="#7056e7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                            <path d="M26 59V21H54V59L47 54L40 59L33 54Z" fill="white"/>
+                            <path d="M33 31H47 M33 39H47 M33 47H40"/>
+                        </g>
+                    </svg>
+                    <h3>No expenses yet</h3>
+                    <p>Add your first expense to see it here.</p>
+                </div>
+                <ul id="expenseList"></ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

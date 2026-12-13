@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 92%;
+    max-width: 980px;
+    margin: 36px auto;
+    background: #f6f7fb;
+    color: #1d2037;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header, .summary, li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+h1, h2, h3, p, ul {
+    margin: 0;
+}
+
+h1 {
+    font-size: 1.6rem;
+    letter-spacing: -0.8px;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+small {
+    color: #666b80;
+    font-size: 0.875rem;
+}
+
+#saveStatus {
+    margin-left: auto;
+    text-align: right;
+}
+
+/* Upar wale total ka design */
+.summary {
+    justify-content: space-between;
+    margin: 26px 0 22px;
+    padding: 0 32px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(110deg, #5338d6, #795bf4);
+    overflow: hidden;
+}
+
+.summary h2 {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+#totalAmount {
+    margin-top: 8px;
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.cards {
+    width: 340px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+/* Form aur list ko saath mein rakhte hain */
+.columns {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    gap: 22px;
+}
+
+.panel:first-child {
+    align-self: start;
+}
+
+.panel {
+    min-width: 0;
+    padding: 26px;
+    background: white;
+    border: 1px solid #e4e6ef;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px #25234b06;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input, select, button {
+    font: inherit;
+    border-radius: 9px;
+}
+
+input, select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    color: inherit;
+    background: white;
+    border: 1px solid #d6d9e5;
+}
+
+input::placeholder, select:invalid {
+    color: #777d90;
+}
+
+select {
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2L8 8L14 2' fill='none' stroke='%23666b80' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center;
+}
+
+option {
+    color: #1d2037;
+}
+
+:focus-visible {
+    outline: 3px solid #b6a9ff;
+    outline-offset: 2px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+form button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    color: white;
+    background: #6046e8;
+}
+
+form button span {
+    margin-right: 5px;
+    font-size: 1.2rem;
+}
+
+form button:hover {
+    background: #4930ca;
+}
+
+/* Jab list khaali ho tab yeh message dikhega */
+#emptyMessage {
+    text-align: center;
+    padding: 93px 0;
+    color: #666b80;
+}
+
+h3 {
+    margin: 14px 0 7px;
+    color: #292b43;
+    font-size: 1.1rem;
+}
+
+#expenseCount {
+    display: inline-block;
+    min-width: 26px;
+    margin-left: 5px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #f0edff;
+    color: #593cd3;
+    font-size: 0.875rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Har expense ki alag row */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 16px 0;
+    border-bottom: 1px solid #ececf3;
+    overflow-wrap: anywhere;
+}
+
+li div {
+    flex: 1;
+}
+
+li small {
+    display: block;
+    margin-top: 5px;
+}
+
+li button {
+    padding: 10px;
+    background: #fff1f2;
+    color: #b82740;
+    font-size: 0.875rem;
+}
+
+li button:hover {
+    background: #ffdee3;
+}
+
+/* Phone par list form ke neeche aayegi */
+@media (max-width: 760px) {
+    body {
+        margin: 20px auto;
+    }
+
+    header {
+        gap: 9px;
+    }
+
+    h1 {
+        font-size: 1.25rem;
+    }
+
+    #saveStatus {
+        max-width: 64px;
+        font-size: 0.8rem;
+    }
+
+    .summary {
+        margin: 18px 0;
+        padding: 0 0 0 18px;
+        min-height: 112px;
+    }
+
+    .cards {
+        width: 43%;
+    }
+
+    #totalAmount {
+        font-size: 1.8rem;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    #emptyMessage {
+        padding: 38px 0;
+    }
+
+    li {
+        gap: 8px;
+    }
+}
